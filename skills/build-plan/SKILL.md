@@ -8,7 +8,7 @@ compatibility: "Requires T3 Code and its MCP server `t3-code`, Git, and an authe
 
 # Build-plan
 
-Read the [rules of every route](../do-work/SKILL.md) and apply them throughout. Use the status line after each phase. Take all build context from the plan folder. For a different request in the build thread, use the route selection in the linked skill.
+Read the [rules of every route](../do-work/SKILL.md) and apply them throughout. Take all build context from the plan folder. For a different request in the build thread, use the route selection in the linked skill.
 
 ## Preflight
 
@@ -42,4 +42,4 @@ For each stack, verify its top. In threads mode fetch and detach the lead checko
 
 Run [swarm](../swarm/SKILL.md) in code mode on the whole change. Give the exact head and commit range per PR. Reviewers use read-only git. Fetch and update the brief with new heads before each later round. Return accepted fixes to the PR owner, mark started, restack dependents after handback and verify affected behavior again. Record each round's scores in state.md.
 
-Return the draft PR URLs, heads, checks, every round's scores, real-surface results and remaining gaps to the originating thread. Include them in the last message for the waiting lead. Record done when complete. Leave the PRs in draft. Leave merges, ready state and approvals to the user. Do not watch the PRs from the build thread; the originating thread does.
+Return the draft PR URLs, heads, checks, every round's scores, real-surface results and remaining gaps to the originating thread. Include them in the last message for the waiting lead, which decides what reaches the user. Record done when complete. Leave the PRs in draft. Leave merges, ready state and approvals to the user. Do not watch the PRs from the build thread; the originating thread does.
