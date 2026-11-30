@@ -55,5 +55,5 @@ Keep:
 ## Then
 
 - Ask of each survivor: would the reviewer miss it if it were gone? If not sure, cut it.
-- Rewrite survivors to one line where possible; a doc paragraph to one or two sentences.
+- Rewrite survivors to one line where possible; a doc paragraph to one or two sentences. Write the rewrites with [unslop](../unslop/SKILL.md) when it is installed.
 - Run the formatter and linter, since removing a comment can change wrapping.

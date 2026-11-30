@@ -39,7 +39,7 @@ The description is short enough to read in ten seconds. It has these parts, in t
 
 Leave out checklists, test plans, file lists and summaries of the diff. Mention a testing limit only when it changes the reviewer's decision. If the repository has a PR template with required sections, keep its sections and fill each one this briefly.
 
-Write the title and the body in plain words and short sentences, in the active voice. Cut filler, chatbot phrases and metaphors.
+Write the title and the body with [unslop](../unslop/SKILL.md). Without it, use plain words and short sentences in the active voice, and cut filler, chatbot phrases and metaphors.
 
 ### Draw the diagram
 
