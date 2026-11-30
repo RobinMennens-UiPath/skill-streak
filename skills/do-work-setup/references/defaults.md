@@ -29,19 +29,19 @@ pull requests: draft, few and large, a native stack with gh stack when one build
 
 ## Provider usage
 
-At feature preflight, list the model and actual provider account selected for each role (lead, researchers, builders, PR reviewer and swarm members), including request overrides. Check all assigned accounts. Before launching a batch or review round, refresh the accounts it will use. Route by the provider serving the model: a Claude model served by Cursor consumes Cursor usage. Read each shared account once per check and include any limits specific to its selected models.
+Several providers can serve the same model; Cursor serves Fable and Opus too. Route by the provider serving the model: a Claude model served by Cursor uses Cursor usage. A provider named in the request or the preferences is pinned for that role.
 
-| Provider | How to read the active account’s allowance |
+At feature preflight and before a batch or review round, read the usage you can read:
+
+| Provider | Reading |
 | --- | --- |
-| Claude | Run `claude -p "/usage"` for that account. Read the session, weekly and model-specific windows it reports. |
-| Codex | Use the authenticated Codex app server’s `account/rateLimits/read` request after initialization, or `/status` in the matching CLI session. Check primary and secondary windows in the applicable model buckets and shared limits. |
-| Cursor | Read included usage and limits from the signed-in account’s [usage dashboard](https://cursor.com/dashboard?tab=usage). An already configured CodexBar CLI can also report Cursor usage with `codexbar usage --provider cursor --format json`. |
+| Claude | Run `claude -p "/usage"` from PowerShell. In Git Bash, run `MSYS_NO_PATHCONV=1 claude -p "/usage"`; without it Git Bash rewrites `/usage` into a file path. Read the session, weekly and model-specific windows. |
+| Codex | `/status` in a Codex CLI session, or the Codex app server's `account/rateLimits/read`. |
+| Cursor | No reading. Its usage is only on the [dashboard](https://cursor.com/dashboard?tab=usage), which needs the user's browser. |
 
-Use a matching live provider report. Convert percent used to percent remaining; for an allowance shown as amounts, compare remaining and total in the same units and billing period. Spend alone, an auth status or a model listing cannot establish headroom. If an applicable limit is missing or unreadable, identify the account and missing reading and ask for that reading before using it. At or below the floor, finish in-flight work and hold new launches that rely on that limit.
+For each delegate or thread you start, keep the assigned model and pick its provider. Use the provider with a reading above the floor that has the most left. Otherwise use a provider without a reading. Name the provider in the launch announcement. Do not ask the user for a reading, and do not stop because one is missing.
 
-### Choose the provider
-
-Several providers can serve the same model; Cursor serves Fable and Opus too. For each delegate or thread you start, keep the assigned model and pick the provider that has the most left on the limits that launch uses. Name the provider in the launch announcement. A provider named in the request or the preferences is pinned for that role. A provider whose usage you cannot read ranks after any provider with a reading above 40%, and the announcement says its reading is missing. Keep the lead on its provider; to move the lead, start a new thread on the plan folder after the user agrees.
+When a delegate or thread stops on a usage or rate limit, or a reading falls to the floor, finish what is in flight on that provider and start new work on another provider that serves the same model. Say which work moved and why. If no provider is left for that model, stop and tell the user which limit ran out and when it resets. Keep the lead on its provider; to move the lead, start a new thread on the plan folder after the user agrees.
 
 A feature request authorizes planning, implementation, verification and draft PRs. If the user asks to see the plan first, wait for their go-ahead before starting the build. The originating thread returns the results.
 
