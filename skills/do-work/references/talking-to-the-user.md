@@ -28,7 +28,7 @@ Explain every term the user did not introduce, such as names of internal parts, 
 
 ## Report what the user needs first
 
-Put a report in this order, and leave out the parts that have nothing to say:
+Put a report in this order, and leave out the parts that have nothing to say. The order holds even where [unslop](../../unslop/SKILL.md) asks for looser structure; unslop still applies to the sentences in each part.
 
 1. The outcome, in one or two sentences.
 2. What needs the user: the questions, written as above.

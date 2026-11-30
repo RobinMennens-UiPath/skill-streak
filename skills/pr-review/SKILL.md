@@ -62,7 +62,7 @@ Provide a numbered list of PR comments that will first be reviewed by the review
 - An explanation of why the comment is relevant. We won't share this with the PR author. It is for the reviewer to verify why we need the comment.
 
 Provide this numbered list to the reviewer. Do NOT actually submit these comments on the PR yet. Ask the reviewer to verify the comments. The reviewer should then tell you which comments to actually submit.
-Be clear and to the point in your comments.
+Be clear and to the point in your comments. Write them with [unslop](../unslop/SKILL.md) when it is installed.
 NEVER tag (@someone) people in comments as we will most likely tag the wrong person.
 
 *Phase 4*: Actually submit the comments
